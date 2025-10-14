@@ -48,6 +48,7 @@ import github.hua0512.repo.LocalDataSource
 import github.hua0512.utils.mainLogger
 import github.hua0512.utils.nonEmptyOrNull
 import github.hua0512.utils.withIOContext
+import github.hua0512.services.ConfigSyncService
 import io.ktor.server.engine.*
 import io.ktor.server.netty.*
 import kotlinx.coroutines.*
@@ -120,6 +121,18 @@ class Application {
       scope.apply {
         // await for app config to be loaded
         initAppConfig(appConfigRepository, app)
+        
+        // 初始化配置同步服務
+        val configSyncService = ConfigSyncService(appComponent.getStreamerRepo())
+        launch {
+          try {
+            configSyncService.syncConfigurations()
+            mainLogger.info("配置同步完成")
+          } catch (e: Exception) {
+            mainLogger.error("配置同步失敗", e)
+          }
+        }
+        
         // launch a job to listen for app config changes
         launch {
           appConfigRepository.streamAppConfig()

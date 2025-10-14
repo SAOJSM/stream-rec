@@ -1,72 +1,119 @@
 <h4 align="right">
-  <strong>English</strong> | <a href="https://github.com/hua0512/stream-rec/blob/main/docs/README_zh.md">简体中文</a>
+  <strong>繁體中文</strong> | <a href="https://github.com/hua0512/stream-rec/blob/main/docs/README_zh.md">简体中文</a> | <a href="https://github.com/hua0512/stream-rec/blob/main/README_EN.md">English</a>
 </h4>
 
 <div style="display: flex; align-items: center;">
-  <h1 style="flex: 1;">Stream-rec</h1>
- <a href="https://www.buymeacoffee.com/hua0512"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Coffee&emoji=🍘&slug=devvie&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" height="40px" /></a>
+  <h1 style="flex: 1;">Stream-rec 直播錄影工具</h1>
+ <a href="https://www.buymeacoffee.com/hua0512"><img src="https://img.buymeacoffee.com/button-api/?text=請我喝咖啡&emoji=🍘&slug=devvie&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" height="40px" /></a>
 </div>
 
-Stream-rec is an automatic stream recording tool for various streaming services.
+Stream-rec 是一個針對各種直播平台的自動錄影工具。
 
-It's powered by Kotlin, [Ktor](https://ktor.io/), and [ffmpeg](https://ffmpeg.org/).
+本專案使用 Kotlin、[Ktor](https://ktor.io/) 和 [ffmpeg](https://ffmpeg.org/) 開發。
 
-# Features
+# 功能特色
 
-- Automatic stream recording, with configurable quality and format.
-- Automatic file naming based on the stream title and start time.
-- Automatic Danmu(Bullet comments) recording
-- Persistent storage of stream and upload information (using SQLite)
-- Integration with [Rclone](https://rclone.org/) for uploading to cloud storage
-- Configurable via web interface.
-- Docker support
-- FLV AVC fix support
+- 🎥 **自動錄影** - 支援可配置的畫質和格式
+- 📝 **智慧命名** - 根據直播標題和開始時間自動命名檔案
+- 💬 **彈幕錄製** - 自動錄製彈幕內容
+- 💾 **持久化儲存** - 使用 SQLite 儲存直播和上傳資訊
+- ☁️ **雲端上傳** - 整合 [Rclone](https://rclone.org/) 支援上傳至雲端儲存
+- 🌐 **網頁介面** - 透過網頁介面進行配置
+- 🐳 **Docker 支援** - 完整的 Docker 容器化支援
+- 🔧 **FLV 修復** - 支援 FLV AVC 修復功能
+- 🍪 **Cookie 管理** - 本地檔案儲存各平台 Cookie
+- 📋 **配置同步** - 支援 INI 配置檔案，避免重建後遺失設定
+- 🌐 **代理支援** - 支援 HTTP、HTTPS 和 SOCKS 代理
 
-# Supported streaming services
+# 支援的直播平台
 
-|  Service  | Recording | Danmu |                                 Url format                                 |
-|:---------:|:---------:|:-----:|:--------------------------------------------------------------------------:|
-|  Douyin   |     ✅     |   ✅   |                    `https://live.douyin.com/{douyinId}`                    |
-|   Douyu   |     ✅     |   ✅   |                       `https://www.douyu.com/{room}`                       |
-|   Huya    |     ✅     |   ✅   |                       `https://www.huya.com/{room}`                        |
-|  PandaTV  |     ✅     |   ✅   |                 `https://www.pandalive.co.kr/play/{room}`                  |
-|  Twitch   |     ✅     |   ✅   |                       `https://www.twitch.tv/{room}`                       |
-|   Weibo   |     ✅     |   ❌   | `https://weibo.com/u/{uid}` or  `https://weibo.com/l/wblive/p/show/{room}` |     
-| AfreecaTv |     ❌     |   ❌   |                                                                            |
-| Bilibili  |     ❌     |   ❌   |                                                                            |
-| Niconico  |     ❌     |   ❌   |                                                                            |
-|  Youtube  |     ❌     |   ❌   |                                                                            |
+|   平台    | 錄影支援 | 彈幕支援 |                                網址格式                                |
+|:---------:|:--------:|:--------:|:----------------------------------------------------------------------:|
+|   抖音    |    ✅    |    ✅    |                    `https://live.douyin.com/{douyinId}`                    |
+|   斗魚    |    ✅    |    ✅    |                       `https://www.douyu.com/{room}`                       |
+|   虎牙    |    ✅    |    ✅    |                       `https://www.huya.com/{room}`                        |
+|  PandaTV  |    ✅    |    ✅    |                 `https://www.pandalive.co.kr/play/{room}`                  |
+|  Twitch   |    ✅    |    ✅    |                       `https://www.twitch.tv/{room}`                       |
+|   微博    |    ✅    |    ❌    | `https://weibo.com/u/{uid}` 或 `https://weibo.com/l/wblive/p/show/{room}` |     
+| AfreecaTv |    ❌    |    ❌    |                                                                            |
+| Bilibili  |    ❌    |    ❌    |                                                                            |
+| Niconico  |    ❌    |    ❌    |                                                                            |
+|  Youtube  |    ❌    |    ❌    |                                                                            |
 
-- More services will be supported in the future (if I have time, PRs are welcomed).
+- 未來將支援更多平台（如果我有時間的話，歡迎提交 PR）
 
-# Screenshots
+# 螢幕截圖
 
-![login.png](https://github.com/stream-rec/stream-rec-frontend/blob/master/docs/en/login.png)
-![dashboard.png](https://github.com/stream-rec/stream-rec-frontend/blob/master/docs/en/dashboard.png)
-![streamers.png](https://github.com/stream-rec/stream-rec-frontend/blob/master/docs/en/streamers.png)
+![登入頁面](https://github.com/stream-rec/stream-rec-frontend/blob/master/docs/en/login.png)
+![儀表板](https://github.com/stream-rec/stream-rec-frontend/blob/master/docs/en/dashboard.png)
+![主播管理](https://github.com/stream-rec/stream-rec-frontend/blob/master/docs/en/streamers.png)
 
-# Documentation
+# 快速開始
 
-Please refer to the [documentation](https://stream-rec.github.io/docs/) for more information.
+## 使用 Docker Compose（推薦）
 
-# Contributing
+1. 下載 `docker-compose.yml` 和 `env.example` 檔案
+2. 複製 `env.example` 為 `.env` 並根據需要修改設定
+3. 執行以下命令：
 
-Contributions are welcome! If you have any ideas, suggestions, or bug reports, please feel free to open an issue or a
-pull request.
+```bash
+# 啟動服務
+docker-compose up -d
 
-# License
+# 查看日誌
+docker-compose logs -f
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+# 停止服務
+docker-compose down
+```
 
-# Credits
+4. 開啟瀏覽器訪問：
+   - 前端介面：http://localhost:15275
+   - 後端 API：http://localhost:12555
 
-- [Ktor](https://ktor.io/)
-- [Kotlin](https://kotlinlang.org/)
-- [FFmpeg](https://ffmpeg.org/)
-- [Sqlite](https://www.sqlite.org/index.html)
-- [Rclone](https://rclone.org/)
-- [Streamlink](https://streamlink.github.io/)
-- [ykdl](https://github.com/SeaHOH/ykdl)
+## 主要改進功能
+
+### 🍪 Cookie 本地檔案管理
+- Cookie 檔案儲存在 `config/cookies/` 目錄
+- 支援 JSON 和 TXT 格式
+- 可透過網頁介面或直接編輯檔案管理
+
+### 📋 INI 配置檔案支援
+- 主播配置儲存在 `config/streamers.ini`
+- 避免容器重建後遺失主播清單
+- 支援自動同步資料庫和配置檔案
+
+### 🌐 增強的代理支援
+- 支援 HTTP、HTTPS 和 SOCKS 代理
+- 支援環境變數和系統屬性配置
+- 自動解析多種代理 URL 格式
+
+### 🔐 初始密碼設定
+- 透過環境變數設定初始登入密碼
+- 避免首次登入需要重設密碼的問題
+- 支援管理員和一般使用者不同密碼
+
+## 文件
+
+請參考 [官方文件](https://stream-rec.github.io/docs/) 獲取更多資訊。
+
+## 貢獻
+
+歡迎貢獻！如果您有任何想法、建議或錯誤回報，請隨時開啟 issue 或提交 pull request。
+
+## 授權條款
+
+本專案採用 MIT 授權條款。詳細資訊請參閱 [LICENSE](LICENSE) 檔案。
+
+## 致謝
+
+- [Ktor](https://ktor.io/) - Kotlin 非同步網路框架
+- [Kotlin](https://kotlinlang.org/) - 現代程式語言
+- [FFmpeg](https://ffmpeg.org/) - 多媒體處理工具
+- [SQLite](https://www.sqlite.org/index.html) - 輕量級資料庫
+- [Rclone](https://rclone.org/) - 雲端儲存同步工具
+- [Streamlink](https://streamlink.github.io/) - 直播串流擷取工具
+- [ykdl](https://github.com/SeaHOH/ykdl) - 影片下載工具
 
 ## Star History
 

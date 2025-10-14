@@ -56,12 +56,45 @@ class LocalDataSourceImpl(private val dao: AppConfigDao, private val userDao: Us
 
   override suspend fun getAppConfig(): AppConfig = github.hua0512.utils.withIOContext {
     dao.getById(AppConfigId(1))?.let { AppConfig(it) } ?: AppConfig().apply {
-      github.hua0512.utils.mainLogger.info("First time running the app, creating default app config")
-      val password = System.getenv("LOGIN_SECRET") ?: DEFAULT_PASSWORD
-      val hashedPassword = BCrypt.withDefaults().hashToString(DEFAULT_PASSWORD_COST, password.toCharArray())
-      val user = UserEntity(0, DEFAULT_USER, hashedPassword, DEFAULT_ROLE, isActive = true, isFirstUsePassword = true, isBcrypt = true)
-      userDao.insert(user)
-      github.hua0512.utils.mainLogger.info("Default user created: $DEFAULT_USER, password: $password")
+      github.hua0512.utils.mainLogger.info("首次運行應用程式，建立預設應用程式配置")
+      
+      // 支援多種環境變數來設定初始密碼
+      val adminPassword = System.getenv("STREAM_REC_ADMIN_PASSWORD") 
+        ?: System.getenv("LOGIN_SECRET") 
+        ?: DEFAULT_PASSWORD
+      val userPassword = System.getenv("STREAM_REC_USER_PASSWORD") 
+        ?: adminPassword // 如果沒有設定使用者密碼，使用管理員密碼
+      
+      // 建立管理員使用者
+      val adminHashedPassword = BCrypt.withDefaults().hashToString(DEFAULT_PASSWORD_COST, adminPassword.toCharArray())
+      val adminUser = UserEntity(
+        0, 
+        DEFAULT_USER, 
+        adminHashedPassword, 
+        "ADMIN", 
+        isActive = true, 
+        isFirstUsePassword = true, 
+        isBcrypt = true
+      )
+      userDao.insert(adminUser)
+      github.hua0512.utils.mainLogger.info("預設管理員使用者已建立: $DEFAULT_USER, 密碼: $adminPassword")
+      
+      // 如果設定了不同的使用者密碼，建立一般使用者
+      if (userPassword != adminPassword) {
+        val userHashedPassword = BCrypt.withDefaults().hashToString(DEFAULT_PASSWORD_COST, userPassword.toCharArray())
+        val normalUser = UserEntity(
+          0, 
+          "user", 
+          userHashedPassword, 
+          DEFAULT_ROLE, 
+          isActive = true, 
+          isFirstUsePassword = true, 
+          isBcrypt = true
+        )
+        userDao.insert(normalUser)
+        github.hua0512.utils.mainLogger.info("預設一般使用者已建立: user, 密碼: $userPassword")
+      }
+      
       saveAppConfig(this)
     }
   }

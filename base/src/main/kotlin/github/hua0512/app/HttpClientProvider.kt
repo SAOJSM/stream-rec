@@ -112,17 +112,58 @@ class HttpClientFactory : IHttpClientFactory {
   }
 
   private fun <T : HttpClientEngineConfig> T.setProxy() {
-    val proxies = listOf("HTTP_PROXY", "HTTPS_PROXY", "SOCKS_PROXY").mapNotNull { env ->
-      System.getenv(env)?.let { env to Url(it) }
+    // 支援多種代理配置方式：環境變數和系統屬性
+    val proxies = listOf(
+      // 環境變數
+      "HTTP_PROXY", "HTTPS_PROXY", "SOCKS_PROXY",
+      // 系統屬性（小寫）
+      "http.proxyHost", "https.proxyHost", "socksProxyHost"
+    ).mapNotNull { env ->
+      val value = System.getenv(env) ?: System.getProperty(env)
+      value?.let { env to parseProxyUrl(it, env) }
     }
 
     proxies.firstOrNull()?.let { (type, url) ->
-      proxy = when (type) {
-        "HTTP_PROXY", "HTTPS_PROXY" -> ProxyBuilder.http(url)
-        "SOCKS_PROXY" -> ProxyBuilder.socks(url.host, url.port)
+      proxy = when {
+        type.contains("HTTP", ignoreCase = true) -> {
+          logger.info("設定 HTTP/HTTPS 代理: $url")
+          ProxyBuilder.http(url)
+        }
+        type.contains("SOCKS", ignoreCase = true) -> {
+          logger.info("設定 SOCKS 代理: ${url.host}:${url.port}")
+          ProxyBuilder.socks(url.host, url.port)
+        }
         else -> null
       }
-      logger.info("Using proxy: {}", proxy)
+      logger.info("使用代理: {}", proxy)
+    }
+  }
+
+  /**
+   * 解析代理 URL，支援多種格式
+   */
+  private fun parseProxyUrl(value: String, type: String): Url {
+    return when {
+      // 如果是系統屬性格式（只有主機名），需要組合端口
+      type.endsWith("proxyHost") -> {
+        val portProperty = type.replace("Host", "Port")
+        val port = System.getProperty(portProperty)?.toIntOrNull() ?: 8080
+        val protocol = if (type.startsWith("https")) "https" else "http"
+        Url("$protocol://$value:$port")
+      }
+      // 如果已經是完整 URL
+      value.startsWith("http://") || value.startsWith("https://") || value.startsWith("socks://") -> {
+        Url(value)
+      }
+      // 如果只是 host:port 格式，添加協議
+      else -> {
+        val protocol = when {
+          type.contains("HTTPS", ignoreCase = true) -> "https"
+          type.contains("SOCKS", ignoreCase = true) -> "socks"
+          else -> "http"
+        }
+        Url("$protocol://$value")
+      }
     }
   }
 

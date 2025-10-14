@@ -33,6 +33,7 @@ import github.hua0512.data.platform.DouyinQuality
 import github.hua0512.data.platform.DouyuQuality
 import github.hua0512.data.platform.DouyuQualitySerializer
 import github.hua0512.data.platform.HlsQuality
+import github.hua0512.utils.CookieManager
 import kotlinx.serialization.Serializable
 
 /**
@@ -49,7 +50,22 @@ data class DouyinConfigGlobal(
   override val sourceFormat: VideoFormat? = VideoFormat.flv,
   override val fetchDelay: Long? = 0,
   override val downloadCheckInterval: Long? = null,
-) : GlobalPlatformConfig, DouyinConfigDTO
+) : GlobalPlatformConfig, DouyinConfigDTO {
+  
+  /**
+   * Get effective cookies (prioritize local files)
+   */
+  fun getEffectiveCookies(cookieManager: CookieManager = CookieManager()): String? {
+    return cookieManager.getBestCookies(github.hua0512.data.stream.StreamingPlatform.DOUYIN) ?: cookies
+  }
+  
+  /**
+   * Save cookies to local file
+   */
+  fun saveCookies(cookies: String, cookieManager: CookieManager = CookieManager()) {
+    cookieManager.savePlatformCookies(github.hua0512.data.stream.StreamingPlatform.DOUYIN, cookies)
+  }
+}
 
 @Serializable
 data class DouyuConfigGlobal(
@@ -60,7 +76,22 @@ data class DouyuConfigGlobal(
   override val partedDownloadRetry: Int? = 10,
   override val fetchDelay: Long? = 0,
   override val downloadCheckInterval: Long? = null,
-) : GlobalPlatformConfig, DouyuConfigDTO
+) : GlobalPlatformConfig, DouyuConfigDTO {
+  
+  /**
+   * 獲取有效的 Cookie（優先使用本地檔案）
+   */
+  fun getEffectiveCookies(cookieManager: CookieManager = CookieManager()): String? {
+    return cookieManager.getBestCookies(github.hua0512.data.stream.StreamingPlatform.DOUYU) ?: cookies
+  }
+  
+  /**
+   * 儲存 Cookie 到本地檔案
+   */
+  fun saveCookies(cookies: String, cookieManager: CookieManager = CookieManager()) {
+    cookieManager.savePlatformCookies(github.hua0512.data.stream.StreamingPlatform.DOUYU, cookies)
+  }
+}
 
 
 @Serializable
@@ -74,7 +105,22 @@ data class HuyaConfigGlobal(
   val forceOrigin: Boolean = false,
   val useMobileApi: Boolean = false,
   override val downloadCheckInterval: Long? = null,
-) : GlobalPlatformConfig, HuyaConfigDTO
+) : GlobalPlatformConfig, HuyaConfigDTO {
+  
+  /**
+   * 獲取有效的 Cookie（優先使用本地檔案）
+   */
+  fun getEffectiveCookies(cookieManager: CookieManager = CookieManager()): String? {
+    return cookieManager.getBestCookies(github.hua0512.data.stream.StreamingPlatform.HUYA) ?: cookies
+  }
+  
+  /**
+   * 儲存 Cookie 到本地檔案
+   */
+  fun saveCookies(cookies: String, cookieManager: CookieManager = CookieManager()) {
+    cookieManager.savePlatformCookies(github.hua0512.data.stream.StreamingPlatform.HUYA, cookies)
+  }
+}
 
 @Serializable
 data class TwitchConfigGlobal(
@@ -88,7 +134,22 @@ data class TwitchConfigGlobal(
   val twitchProxyPlaylistExclude: String? = null,
   val twitchProxyPlaylistFallback: Boolean = true,
   override val downloadCheckInterval: Long? = null,
-) : GlobalPlatformConfig, TwitchConfigDTO
+) : GlobalPlatformConfig, TwitchConfigDTO {
+  
+  /**
+   * 獲取有效的 Cookie（優先使用本地檔案）
+   */
+  fun getEffectiveCookies(cookieManager: CookieManager = CookieManager()): String? {
+    return cookieManager.getBestCookies(github.hua0512.data.stream.StreamingPlatform.TWITCH) ?: cookies
+  }
+  
+  /**
+   * 儲存 Cookie 到本地檔案
+   */
+  fun saveCookies(cookies: String, cookieManager: CookieManager = CookieManager()) {
+    cookieManager.savePlatformCookies(github.hua0512.data.stream.StreamingPlatform.TWITCH, cookies)
+  }
+}
 
 @Serializable
 data class PandaTvConfigGlobal(
@@ -97,7 +158,22 @@ data class PandaTvConfigGlobal(
   override val quality: HlsQuality = HlsQuality.Source,
   override val fetchDelay: Long? = 30,
   override val downloadCheckInterval: Long? = null,
-) : GlobalPlatformConfig, PandaTvConfigDTO
+) : GlobalPlatformConfig, PandaTvConfigDTO {
+  
+  /**
+   * 獲取有效的 Cookie（優先使用本地檔案）
+   */
+  fun getEffectiveCookies(cookieManager: CookieManager = CookieManager()): String? {
+    return cookieManager.getBestCookies(github.hua0512.data.stream.StreamingPlatform.PANDATV) ?: cookies
+  }
+  
+  /**
+   * 儲存 Cookie 到本地檔案
+   */
+  fun saveCookies(cookies: String, cookieManager: CookieManager = CookieManager()) {
+    cookieManager.savePlatformCookies(github.hua0512.data.stream.StreamingPlatform.PANDATV, cookies)
+  }
+}
 
 
 @Serializable
@@ -107,4 +183,19 @@ data class WeiboConfigGlobal(
   override val partedDownloadRetry: Int? = 0,
   override val sourceFormat: VideoFormat? = VideoFormat.flv,
   override val downloadCheckInterval: Long? = null,
-) : GlobalPlatformConfig, WeiboConfigDTO
+) : GlobalPlatformConfig, WeiboConfigDTO {
+  
+  /**
+   * 獲取有效的 Cookie（優先使用本地檔案）
+   */
+  fun getEffectiveCookies(cookieManager: CookieManager = CookieManager()): String? {
+    return cookieManager.getBestCookies(github.hua0512.data.stream.StreamingPlatform.WEIBO) ?: cookies
+  }
+  
+  /**
+   * 儲存 Cookie 到本地檔案
+   */
+  fun saveCookies(cookies: String, cookieManager: CookieManager = CookieManager()) {
+    cookieManager.savePlatformCookies(github.hua0512.data.stream.StreamingPlatform.WEIBO, cookies)
+  }
+}

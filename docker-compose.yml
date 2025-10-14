@@ -1,0 +1,124 @@
+networks:
+  stream-rec:
+
+services:
+  # 後端服務
+  backend:
+    # 使用最新的主分支鏡像
+    # 如果您想使用特定版本，請更改為 streamrec/stream-rec:version
+    # 您可以在 https://hub.docker.com/r/streamrec/stream-rec/tags 中找到所有可用的版本
+    # latest 是最新穩定內測版本，dev 是最新開發版。
+    image: streamrec/stream-rec:latest
+    # 容器名稱，您可以將其更改為任何您喜歡的名稱
+    container_name: stream-rec
+    restart: unless-stopped
+    # 端口映射，您可以將端口更改為任何您喜歡的端口，預設為 12555
+    # 請注意，如果您更改了端口，請確保在前端服務中更改相關配置。
+    ports:
+      - "12555:12555"
+    networks:
+      - stream-rec
+    volumes:
+      # 將主機路徑綁定到容器路徑，儲存路徑映射
+      # 下載路徑，預設為當前運行目錄下的 downloads 資料夾
+      - "./downloads:/opt/records"
+      # Rclone 配置檔案路徑綁定
+      - "./rclone:/root/.config/rclone"
+      # Cookie 檔案儲存路徑
+      - "./config/cookies:/opt/records/config/cookies"
+      # 主播配置檔案路徑
+      - "./config:/opt/records/config"
+    # 環境變數
+    environment:
+      # 時區，預設為 Europe/Paris，您可以將其更改為任何您喜歡的時區，請確保前端服務中的時區與此處一致。
+      - TZ=Asia/Shanghai
+      # 代理設定，如果您在中國大陸，您可能需要設定代理。
+      # 不需要代理的使用者請將其註解掉。現在支援 HTTP、HTTPS 和 SOCKS 代理。
+      # - HTTP_PROXY=http://192.168.110.10:7890
+      # - HTTPS_PROXY=https://192.168.110.10:7890
+      # - SOCKS_PROXY=socks://192.168.110.10:7890
+      # 日誌級別，預設為 info。除錯日誌對於除錯非常有用，但可能非常冗長。遇到問題時，您可以將其更改為 debug。
+      - LOG_LEVEL=INFO
+      # 容器資料庫路徑
+      - DB_PATH=/opt/records
+      # 容器第一次初始化下載路徑
+      - DOWNLOAD_PATH=/opt/records
+      # 使用者組 ID
+      - PGID=1000
+      # 使用者 ID
+      - PUID=1000
+      
+      # 平台初始登入密碼設定
+      # 設定後，首次登入時會使用這些密碼，避免需要重設密碼
+      - STREAM_REC_ADMIN_PASSWORD=${STREAM_REC_ADMIN_PASSWORD:-admin123}
+      - STREAM_REC_USER_PASSWORD=${STREAM_REC_USER_PASSWORD:-user123}
+      
+      # 下載設定
+      - MAX_CONCURRENT_DOWNLOADS=3
+      - DOWNLOAD_TIMEOUT=300
+      
+      # 各平台特定設定
+      # Douyin（抖音）設定
+      - DOUYIN_QUALITY=origin
+      - DOUYIN_FORMAT=flv
+      
+      # Douyu（斗魚）設定  
+      - DOUYU_CDN=tct-h5
+      - DOUYU_QUALITY=ORIGIN
+      
+      # Huya（虎牙）設定
+      - HUYA_CDN=AL
+      - HUYA_MAX_BITRATE=10000
+      - HUYA_FORCE_ORIGIN=false
+      - HUYA_USE_MOBILE_API=false
+      
+      # Twitch 設定
+      - TWITCH_QUALITY=Source
+      - TWITCH_SKIP_ADS=false
+      
+      # PandaTV 設定
+      - PANDATV_QUALITY=Source
+      
+      # 上傳設定（可選）
+      - ENABLE_UPLOAD=false
+
+  # 前端服務
+  frontend:
+    # 使用最新的主分支鏡像，請確保與後端服務 tag 一致
+    # 如果您想使用特定版本，請更改為 streamrec/stream-rec-front:version
+    # 您可以在 https://hub.docker.com/r/streamrec/stream-rec-front/tags 中找到所有可用的版本
+    # latest 是最新穩定內測版本，dev 是最新開發版。
+    image: streamrec/stream-rec-front:latest
+    # 容器名稱，您可以將其更改為任何您喜歡的名稱
+    container_name: stream-rec-frontend
+    restart: unless-stopped
+    # 端口映射，您可以將端口更改為任何您喜歡的端口，預設為 15275
+    ports:
+      - "15275:15275"
+    networks:
+      - stream-rec
+    depends_on:
+      - backend
+    # 環境變數
+    environment:
+      # 時區，預設為 Europe/Paris，您可以將其更改為任何您喜歡的時區。
+      - TZ=Asia/Shanghai
+      # 後端 API URL，由容器名稱和端口組成。如果您不知道自己在做什麼，請不要更改它。
+      - API_URL=http://backend:12555/api
+      # 加密金鑰，用於 next-auth，您可以將其更改為任何您喜歡的字串
+      - AUTH_SECRET=${AUTH_SECRET:-6chtw8GBN3BO}
+      # 是否存在反向代理，例如 NGINX。建議開啟，NEXT_AUTH 暫時有 bug
+      - AUTH_TRUST_HOST=true
+      # 網域基礎 URL。用於 next-auth 重定向登入頁面。
+      # - NEXT_PUBLIC_BASE_URL=https://abc.xyz
+      # 網域自訂路徑，無需求請不要填寫。
+      # - NEXT_PUBLIC_BASE_PATH=/webui
+      # WS_API_URL，客戶端 websocket URL。用於即時狀態更新。
+      # 這應該使用部署伺服器的 IP 位址。
+      # 例如，以下是使用 localhost 的範例，您可以將其更改為部署伺服器的 IP 位址。
+      # 例如，如果後端部署在 12.12.12.12 的伺服器上，端口為 12555，則應將其更改為 ws://12.12.12.12:12555/live/update
+      - WS_API_URL=ws://localhost:12555/live/update
+      
+      # 初始登入密碼設定（與後端同步）
+      - STREAM_REC_ADMIN_PASSWORD=${STREAM_REC_ADMIN_PASSWORD:-admin123}
+      - STREAM_REC_USER_PASSWORD=${STREAM_REC_USER_PASSWORD:-user123}
