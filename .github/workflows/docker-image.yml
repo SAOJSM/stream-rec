@@ -10,7 +10,7 @@ on:
       - 'v*'
 
 env:
-  REGISTRY_IMAGE: streamrec/stream-rec
+  REGISTRY_IMAGE: sa0jsm/stream-rec
 
 jobs:
   build:
