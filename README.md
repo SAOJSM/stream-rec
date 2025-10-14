@@ -2,10 +2,7 @@
   <strong>繁體中文</strong> | <a href="https://github.com/SAOJSM/stream-rec/blob/main/docs/README_zh.md">简体中文</a> | <a href="https://github.com/SAOJSM/stream-rec/blob/main/README_EN.md">English</a>
 </h4>
 
-<div style="display: flex; align-items: center;">
-  <h1 style="flex: 1;">Stream-rec 直播錄影工具</h1>
- <a href="https://www.buymeacoffee.com/hua0512"><img src="https://img.buymeacoffee.com/button-api/?text=請我喝咖啡&emoji=🍘&slug=devvie&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" height="40px" /></a>
-</div>
+# Stream-rec 直播錄影工具
 
 Stream-rec 是一個針對各種直播平台的自動錄影工具。
 
