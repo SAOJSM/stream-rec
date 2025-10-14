@@ -1,9 +1,10 @@
 /*
  * MIT License
  *
- * Stream-rec  https://github.com/hua0512/stream-rec
+ * Stream-rec  https://github.com/SAOJSM/stream-rec
  *
  * Copyright (c) 2025 hua0512 (https://github.com/hua0512)
+ * Copyright (c) 2025 SAOJSM (https://github.com/SAOJSM)
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
