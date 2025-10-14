@@ -1,5 +1,5 @@
 <h4 align="right">
-  <strong>繁體中文</strong> | <a href="https://github.com/hua0512/stream-rec/blob/main/docs/README_zh.md">简体中文</a> | <a href="https://github.com/hua0512/stream-rec/blob/main/README_EN.md">English</a>
+  <strong>繁體中文</strong> | <a href="https://github.com/SAOJSM/stream-rec/blob/main/docs/README_zh.md">简体中文</a> | <a href="https://github.com/SAOJSM/stream-rec/blob/main/README_EN.md">English</a>
 </h4>
 
 <div style="display: flex; align-items: center;">
@@ -95,7 +95,7 @@ docker-compose down
 
 ## 文件
 
-請參考 [官方文件](https://stream-rec.github.io/docs/) 獲取更多資訊。
+請參考 [原始專案文件](https://stream-rec.github.io/docs/) 或查看本專案的 [USAGE_TW.md](USAGE_TW.md) 獲取更多資訊。
 
 ## 貢獻
 
@@ -117,10 +117,14 @@ docker-compose down
 
 ## Star History
 
-<a href="https://star-history.com/#stream-rec/stream-rec&Date">
+<a href="https://star-history.com/#SAOJSM/stream-rec&Date">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=stream-rec/stream-rec&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=stream-rec/stream-rec&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=stream-rec/stream-rec&type=Date" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=SAOJSM/stream-rec&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=SAOJSM/stream-rec&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=SAOJSM/stream-rec&type=Date" />
  </picture>
 </a>
+
+## 原始專案
+
+本專案基於 [hua0512/stream-rec](https://github.com/hua0512/stream-rec) 開發，感謝原作者的貢獻。
